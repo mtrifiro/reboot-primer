@@ -1,5 +1,7 @@
 ---
-title: "Chapter 5: Method Kinds Carry the Contract"
+title: "Chapter 4: Method Kinds Carry the Contract"
+aliases:
+  - "05 Chapter 5 - Method Kinds Carry the Contract"
 created: 2026-08-25
 revised: 2026-08-26
 revision_of: "[[Chapter 4 - Method Kinds Carry the Contract 2]]"
@@ -8,14 +10,14 @@ technical_corrections:
   - H4
 kind: book-chapter
 status: draft
-chapter: 5
+chapter: 4
 book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 build_findings: "[[Punch List - Ticketing App Build Findings]]"
 implementation_source: https://github.com/mtrifiro/reboot-ticketing
-previous_chapter: "[[04 Chapter 4 - Boundaries Decide Who Waits]]"
+previous_chapter: "[[03 Chapter 3 - Boundaries Decide Who Waits]]"
 supersedes: "[[Chapter 4 - Method Kinds Carry the Contract 2]]"
-next_chapter: "[[06 Chapter 6 - Races and Deadlocks]]"
+next_chapter: "[[05 Chapter 5 - Races and Deadlocks]]"
 source_folder: "[[_Sources]]"
 primary_sources:
   - "[[001 - State Types and Methods - v5 1]]"
@@ -100,7 +102,7 @@ The implementation receives a `WriterContext`. That context may call readers and
 
 This restriction gives the word `writer` a precise scope. The method may change the state instance on which it is running. If `hold` runs on `Seat.ref("event-204:A-14")`, its atomic boundary covers that seat. The method kind does not make every operation called from `hold` part of the same update because `WriterContext` never supplies the ability to call another writer.
 
-The seat also declares `release_hold` and `confirm_purchase` as writers. Each method guards one transition on the same instance: release only the named holder's unsold seat, and confirm only a seat still held by the buyer. While one of those writers runs, another writer cannot change A-14. Chapter 6 will use that contract to examine buyer races and expiry racing checkout.
+The seat also declares `release_hold` and `confirm_purchase` as writers. Each method guards one transition on the same instance: release only the named holder's unsold seat, and confirm only a seat still held by the buyer. While one of those writers runs, another writer cannot change A-14. Chapter 5 will use that contract to examine buyer races and expiry racing checkout.
 
 ## Transactions change several instances together
 
@@ -146,7 +148,7 @@ The ticketing app can use a workflow for a refund that waits for approval, calls
 
 That execution model gives a workflow a different job from a transaction. The transaction protects a bounded set of state changes that must commit together. The workflow coordinates work that takes time, crosses the framework boundary, or makes partial progress that should survive a retry.
 
-A `WorkflowContext` carries the workflow's idempotency and memoization scopes. Calls to Reboot writers, transactions, and workflows are idempotent within the documented scope by default, while reader calls are memoized. The exact scope can change inside a control loop or an `until` block, and code can explicitly request different behavior. Chapter 7 will cover those rules beside the external side effects that make them necessary.
+A `WorkflowContext` carries the workflow's idempotency and memoization scopes. Calls to Reboot writers, transactions, and workflows are idempotent within the documented scope by default, while reader calls are memoized. The exact scope can change inside a control loop or an `until` block, and code can explicitly request different behavior. Chapter 6 will cover those rules beside the external side effects that make them necessary.
 
 ## UI methods declare chat interfaces
 

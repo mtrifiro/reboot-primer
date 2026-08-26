@@ -1,5 +1,7 @@
 ---
-title: "Chapter 4: Boundaries Decide Who Waits"
+title: "Chapter 3: Boundaries Decide Who Waits"
+aliases:
+  - "04 Chapter 4 - Boundaries Decide Who Waits"
 created: 2026-08-25
 revised: 2026-08-26
 revision_of: "[[Chapter 3 - Boundaries Decide Who Waits 2]]"
@@ -8,12 +10,12 @@ technical_corrections:
   - H2
 kind: book-chapter
 status: draft
-chapter: 4
+chapter: 3
 book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
-previous_chapter: "[[03 Chapter 3 - State Types Hold Data and Rules Together]]"
+previous_chapter: "[[02 Chapter 2 - State Types Hold Data and Rules]]"
 supersedes: "[[Chapter 3 - Boundaries Decide Who Waits 2]]"
-next_chapter: "[[05 Chapter 5 - Method Kinds Carry the Contract]]"
+next_chapter: "[[04 Chapter 4 - Method Kinds Carry the Contract]]"
 source_folder: "[[_Sources]]"
 primary_sources:
   - "[[001 - State Types - v7 1]]"
@@ -39,7 +41,7 @@ reuse: high
 
 A state-instance boundary determines which writers take turns. Reboot's runtime executes writers serially on a given instance, so two calls that change the same instance cannot overlap. Calls that change separate instances give the runtime separate units to schedule. The state model therefore decides where contention can form before the application receives real traffic.
 
-The ticketing app's state model from Chapter 3 makes the choice visible. One design stores every seat inside a single `Event` instance. Another gives each seat its own `Seat` instance. Both designs can represent the same venue and the same purchases. They produce different concurrency because they give the runtime different units of coordination.
+The ticketing app's state model from Chapter 2 makes the choice visible. One design stores every seat inside a single `Event` instance. Another gives each seat its own `Seat` instance. Both designs can represent the same venue and the same purchases. They produce different concurrency because they give the runtime different units of coordination.
 
 ## One event can become one queue
 
@@ -96,7 +98,7 @@ Dividing state into smaller instances increases the number of operations that ca
 
 Consider a `Seat` instance that stores the current buyer while a separate `SeatPrice` instance stores the price charged for that seat. A purchase rule may require recording the buyer and the accepted price together. One writer cannot directly change both instances because a writer receives exclusive access to one state instance and cannot call another writer.
 
-The application can coordinate the two changes with a transaction, which Chapter 6 will cover. The transaction is a valid tool, but the state split has turned a rule about one sale into a multi-instance operation. If buyer and accepted price always change together and have the same lifetime, storing both on the sale or seat instance may give the rule a simpler owner.
+The application can coordinate the two changes with a transaction, which Chapter 5 will cover. The transaction is a valid tool, but the state split has turned a rule about one sale into a multi-instance operation. If buyer and accepted price always change together and have the same lifetime, storing both on the sale or seat instance may give the rule a simpler owner.
 
 The opposite case also occurs. Event metadata, assigned seats, orders, and refund approvals do not all need to live on one instance merely because they belong to one product. Combining them would make unrelated writers contend and would give one state type several different responsibilities.
 

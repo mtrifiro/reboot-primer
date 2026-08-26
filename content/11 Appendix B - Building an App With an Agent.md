@@ -1,9 +1,10 @@
 ---
-title: "Chapter 2: Building an App With an Agent"
+title: "Appendix B: Building an App With an Agent"
+aliases:
+  - "02 Chapter 2 - Building an App With an Agent"
 created: 2026-08-26
-kind: book-chapter
+kind: book-back-matter
 status: draft
-chapter: 2
 book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 merged_from:
@@ -12,9 +13,7 @@ merged_from:
 supersedes:
   - "[[Chapter 8 - Building With an Agent and the Skills 1]]"
   - "[[x Appendix - Reboot Skills 1]]"
-merge_note: Moves the practical agent-building workflow directly after the problem chapter and removes the duplicate skills appendix from the new chapter chain.
-previous_chapter: "[[01 Chapter 1 - The Code Looked Right]]"
-next_chapter: "[[03 Chapter 3 - State Types Hold Data and Rules Together]]"
+merge_note: Collects the practical agent-building workflow as a reference appendix after the framework chapters.
 source_app: https://github.com/mtrifiro/reboot-ticketing
 source_folder: "[[_Reboot Skills]]"
 primary_sources:
@@ -27,7 +26,7 @@ primary_sources:
   - "[[_Sources/_Reboot Skills/deploy/SKILL]]"
   - "[[_Sources/_Reboot Skills/upgrade/SKILL]]"
 audience: Developers using coding agents to build and operate Reboot applications
-artifact: book-chapter
+artifact: book-appendix
 register: explanatory
 topic:
   - product-technical
@@ -38,6 +37,8 @@ canon: derived
 maturity: draft
 strategic: p1
 reuse: high
+appendix: B
+previous_section: "[[10 Appendix A - Runtime Contract]]"
 ---
 ![[high-level-description-a-warm-minimal-is_ci1CcqfbVq6a-uPQcCmnSg_rDVbgCSkQWWBT_NtqVo9FQ.jpg]]
 

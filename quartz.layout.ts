@@ -19,6 +19,8 @@ const ChapterExplorer = () =>
         node.displayName = "Glossary"
       } else if (slug.startsWith("10-")) {
         node.displayName = "Appendix A"
+      } else if (slug.startsWith("11-")) {
+        node.displayName = "Appendix B"
       }
     },
     sortFn: (a, b) => {

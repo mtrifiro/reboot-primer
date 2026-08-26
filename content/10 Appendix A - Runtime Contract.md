@@ -10,7 +10,7 @@ status: draft
 book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 previous_section: "[[09 Glossary]]"
-next_section: "[[Questions to Answer Before Production - How Reboot Works]]"
+next_section: "[[11 Appendix B - Building an App With an Agent]]"
 audience: Developers evaluating or reviewing a Reboot application
 artifact: reference-table
 topic:

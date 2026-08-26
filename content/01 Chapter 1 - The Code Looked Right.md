@@ -12,7 +12,7 @@ merged_from:
 supersedes: "[[Chapter 1 - The Code Looked Right]]"
 merge_note: Folds the Introduction into Chapter 1 and removes the three-way overlap with the Foreword. Retitled to clear the title collision with the Foreword, which is unchanged.
 prev_section: "[[00 Foreword - Agents Need a Target]]"
-next_chapter: "[[02 Chapter 2 - Building an App With an Agent]]"
+next_chapter: "[[02 Chapter 2 - State Types Hold Data and Rules]]"
 revised: 2026-08-26
 revision_of: "[[Chapter 1 - The Code Looked Right]]"
 source_folder: "[[_Sources]]"
@@ -141,4 +141,4 @@ This changes where expert attention goes. Reviewers spend less time hunting for 
 
 The chapters ahead take those declarations in order: the state types the app keeps, the boundaries that determine which operations wait, the method kinds that carry execution contracts, the rules for changes that span several instances, and the records that let long work resume after an interruption.
 
-For the ticketing app, the work starts by describing the product to an agent and reviewing the state model it proposes. Chapter 2 follows that build through implementation, tests, and inspection. Chapter 3 then examines the state types behind the design.
+For the ticketing app, the work starts by describing the product to an agent and reviewing the state model it proposes. Appendix B follows that build through implementation, tests, and inspection. Chapter 2 examines the state types behind the design.

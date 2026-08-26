@@ -1,5 +1,7 @@
 ---
-title: "Chapter 6: Races and Deadlocks"
+title: "Chapter 5: Races and Deadlocks"
+aliases:
+  - "06 Chapter 6 - Races and Deadlocks"
 created: 2026-08-25
 revised: 2026-08-26
 revision_of: "[[Chapter 5 - Races and Deadlocks 2]]"
@@ -9,14 +11,14 @@ technical_corrections:
   - H4
 kind: book-chapter
 status: draft
-chapter: 6
+chapter: 5
 book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 build_findings: "[[Punch List - Ticketing App Build Findings]]"
 implementation_source: https://github.com/mtrifiro/reboot-ticketing
-previous_chapter: "[[05 Chapter 5 - Method Kinds Carry the Contract]]"
+previous_chapter: "[[04 Chapter 4 - Method Kinds Carry the Contract]]"
 supersedes: "[[Chapter 5 - Races and Deadlocks 2]]"
-next_chapter: "[[07 Chapter 7 - Work Survives Interruption]]"
+next_chapter: "[[06 Chapter 6 - Work Survives Interruption]]"
 source_folder: "[[_Sources]]"
 primary_sources:
   - "[[003 - Deadlocks 1]]"
@@ -170,7 +172,7 @@ If `Seat.confirm_purchase` reports that a hold lapsed, the order, converted seat
 
 The ticketing app's test suite exercises that rollback with a two-seat purchase. The first seat is available and the second is already sold, so the transaction fails on the second call to `Seat.buy`. The test confirms that the first `Seat` remains available, its entry in `Event.seat_map` also remains available, and the failed purchase leaves no order behind.
 
-The transaction applies to Reboot state. The current app stops before payment at checkout. A payment-enabled checkout could not place the card charge inside the transaction as though the card processor shared its commit; it would need a workflow and an explicit external idempotency contract, which Chapter 7 covers.
+The transaction applies to Reboot state. The current app stops before payment at checkout. A payment-enabled checkout could not place the card charge inside the transaction as though the card processor shared its commit; it would need a workflow and an explicit external idempotency contract, which Chapter 6 covers.
 
 ## Expiry can race checkout
 
@@ -190,7 +192,7 @@ That promise lets the business rule span several state instances. An order canno
 
 Transactions still have a cost. The involved states cannot accept conflicting mutations while the transaction is in progress. A transaction that touches a popular event-wide counter can create contention around that counter. A transaction that performs unnecessary work holds its coordination boundary longer than the business rule requires.
 
-The state design from Chapter 4 therefore remains important. Transactions provide correct multi-instance coordination. They do not erase the waiting created by shared state or a wide transaction boundary.
+The state design from Chapter 3 therefore remains important. Transactions provide correct multi-instance coordination. They do not erase the waiting created by shared state or a wide transaction boundary.
 
 ## What the public contract leaves open
 

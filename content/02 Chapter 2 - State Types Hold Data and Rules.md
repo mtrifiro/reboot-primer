@@ -1,5 +1,7 @@
 ---
-title: "Chapter 3: State Types Hold Data and Rules Together"
+title: "Chapter 2: State Types Hold Data and Rules"
+aliases:
+  - "03 Chapter 3 - State Types Hold Data and Rules"
 created: 2026-08-25
 revised: 2026-08-26
 revision_of: "[[Chapter 2 - State Types Hold Data and Rules Together 2]]"
@@ -9,14 +11,14 @@ technical_corrections:
   - H4
 kind: book-chapter
 status: draft
-chapter: 3
+chapter: 2
 book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 build_findings: "[[Punch List - Ticketing App Build Findings]]"
 implementation_source: https://github.com/mtrifiro/reboot-ticketing
 supersedes: "[[Chapter 2 - State Types Hold Data and Rules Together 2]]"
-previous_chapter: "[[02 Chapter 2 - Building an App With an Agent]]"
-next_chapter: "[[04 Chapter 4 - Boundaries Decide Who Waits]]"
+previous_chapter: "[[01 Chapter 1 - The Code Looked Right]]"
+next_chapter: "[[03 Chapter 3 - Boundaries Decide Who Waits]]"
 source_folder: "[[_Sources]]"
 primary_sources:
   - "[[001 - State Types - v7 1]]"
@@ -165,7 +167,7 @@ State-type design affects more than storage. The instance boundary determines wh
 
 The ticketing app could put every seat inside one `Event` instance. An add-to-cart call would then update a seat within that event's large state object. The design would keep the event's data together, and every seat hold for the event would use the same instance. Since writers execute serially on an instance, buyers holding unrelated seats would take turns behind the same `Event` writer.
 
-Giving each seat its own instance changes the unit of coordination. Two buyers competing to hold A-14 still reach the same instance, so their writers take turns. Buyers choosing A-14 and B-09 reach separate instances, which gives the runtime separate units to schedule. Chapter 4 will examine how these boundaries affect contention and throughput. The important fact here is that concurrency follows the instance boundary already present in the data model.
+Giving each seat its own instance changes the unit of coordination. Two buyers competing to hold A-14 still reach the same instance, so their writers take turns. Buyers choosing A-14 and B-09 reach separate instances, which gives the runtime separate units to schedule. Chapter 3 will examine how these boundaries affect contention and throughput. The important fact here is that concurrency follows the instance boundary already present in the data model.
 
 The smallest possible instance does not automatically produce the best design. A business rule may need several fields to stay true together. Keeping those fields on one instance lets one writer check and change them atomically. Splitting them across instances can turn a simple method into a transaction involving several states. The builder chooses which facts belong together because that choice comes from the promises the product makes.
 
