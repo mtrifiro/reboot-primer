@@ -71,7 +71,10 @@ export const defaultContentPageLayout: PageLayout = {
     ChapterExplorer(),
   ],
   right: [
-    Component.Graph(),
+    // Graph intentionally omitted. This book is eleven chapters read in order,
+    // linked only from the landing page, so the graph renders a hub and spokes
+    // that tell the reader nothing. Restore with Component.Graph() if the
+    // content ever becomes a real network of notes.
     Component.DesktopOnly(Component.TableOfContents()),
     Component.Backlinks(),
   ],
