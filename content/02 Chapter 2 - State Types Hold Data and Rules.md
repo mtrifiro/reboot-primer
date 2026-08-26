@@ -1,5 +1,5 @@
 ---
-title: "Chapter 2: State Types Hold Data and Rules"
+title: "State Types Hold Data and Rules"
 aliases:
   - "03 Chapter 3 - State Types Hold Data and Rules"
 created: 2026-08-25
@@ -17,8 +17,8 @@ claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 build_findings: "[[Punch List - Ticketing App Build Findings]]"
 implementation_source: https://github.com/mtrifiro/reboot-ticketing
 supersedes: "[[Chapter 2 - State Types Hold Data and Rules Together 2]]"
-previous_chapter: "[[01 Chapter 1 - The Code Looked Right]]"
-next_chapter: "[[03 Chapter 3 - Boundaries Decide Who Waits]]"
+previous_chapter: "[[01 Chapter 1 - The Code Looked Right|The Code Looked Right]]"
+next_chapter: "[[03 Chapter 3 - Boundaries Decide Who Waits|Boundaries Decide Who Waits]]"
 source_folder: "[[_Sources]]"
 primary_sources:
   - "[[001 - State Types - v7 1]]"

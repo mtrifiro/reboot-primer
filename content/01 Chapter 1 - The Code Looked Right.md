@@ -1,5 +1,5 @@
 ---
-title: "Chapter 1: The Code Looked Right"
+title: "The Code Looked Right"
 created: 2026-08-26
 kind: book-chapter
 status: draft
@@ -12,7 +12,7 @@ merged_from:
 supersedes: "[[Chapter 1 - The Code Looked Right]]"
 merge_note: Folds the Introduction into Chapter 1 and removes the three-way overlap with the Foreword. Retitled to clear the title collision with the Foreword, which is unchanged.
 prev_section: "[[00 Foreword - Agents Need a Target]]"
-next_chapter: "[[02 Chapter 2 - State Types Hold Data and Rules]]"
+next_chapter: "[[02 Chapter 2 - State Types Hold Data and Rules|State Types Hold Data and Rules]]"
 revised: 2026-08-26
 revision_of: "[[Chapter 1 - The Code Looked Right]]"
 source_folder: "[[_Sources]]"

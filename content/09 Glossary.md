@@ -5,7 +5,7 @@ kind: book-back-matter
 status: draft
 book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
-previous_section: "[[07 Chapter 7 - What the Framework Leaves to You]]"
+previous_section: "[[07 Chapter 7 - What the Framework Leaves to You|What the Framework Leaves to You]]"
 next_section: "[[10 Appendix A - Runtime Contract]]"
 source_folder: "[[_Sources]]"
 audience: Developers, technical founders, and investors with basic backend familiarity

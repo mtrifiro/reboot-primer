@@ -1,5 +1,5 @@
 ---
-title: "Chapter 5: Races and Deadlocks"
+title: "Races and Deadlocks"
 aliases:
   - "06 Chapter 6 - Races and Deadlocks"
 created: 2026-08-25
@@ -16,9 +16,9 @@ book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 build_findings: "[[Punch List - Ticketing App Build Findings]]"
 implementation_source: https://github.com/mtrifiro/reboot-ticketing
-previous_chapter: "[[04 Chapter 4 - Method Kinds Carry the Contract]]"
+previous_chapter: "[[04 Chapter 4 - Method Kinds Carry the Contract|Method Kinds Carry the Contract]]"
 supersedes: "[[Chapter 5 - Races and Deadlocks 2]]"
-next_chapter: "[[06 Chapter 6 - Work Survives Interruption]]"
+next_chapter: "[[06 Chapter 6 - Work Survives Interruption|Work Survives Interruption]]"
 source_folder: "[[_Sources]]"
 primary_sources:
   - "[[003 - Deadlocks 1]]"

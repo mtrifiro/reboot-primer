@@ -1,5 +1,5 @@
 ---
-title: "Chapter 3: Boundaries Decide Who Waits"
+title: "Boundaries Decide Who Waits"
 aliases:
   - "04 Chapter 4 - Boundaries Decide Who Waits"
 created: 2026-08-25
@@ -13,9 +13,9 @@ status: draft
 chapter: 3
 book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
-previous_chapter: "[[02 Chapter 2 - State Types Hold Data and Rules]]"
+previous_chapter: "[[02 Chapter 2 - State Types Hold Data and Rules|State Types Hold Data and Rules]]"
 supersedes: "[[Chapter 3 - Boundaries Decide Who Waits 2]]"
-next_chapter: "[[04 Chapter 4 - Method Kinds Carry the Contract]]"
+next_chapter: "[[04 Chapter 4 - Method Kinds Carry the Contract|Method Kinds Carry the Contract]]"
 source_folder: "[[_Sources]]"
 primary_sources:
   - "[[001 - State Types - v7 1]]"

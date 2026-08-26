@@ -1,5 +1,5 @@
 ---
-title: "Chapter 4: Method Kinds Carry the Contract"
+title: "Method Kinds Carry the Contract"
 aliases:
   - "05 Chapter 5 - Method Kinds Carry the Contract"
 created: 2026-08-25
@@ -15,9 +15,9 @@ book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 build_findings: "[[Punch List - Ticketing App Build Findings]]"
 implementation_source: https://github.com/mtrifiro/reboot-ticketing
-previous_chapter: "[[03 Chapter 3 - Boundaries Decide Who Waits]]"
+previous_chapter: "[[03 Chapter 3 - Boundaries Decide Who Waits|Boundaries Decide Who Waits]]"
 supersedes: "[[Chapter 4 - Method Kinds Carry the Contract 2]]"
-next_chapter: "[[05 Chapter 5 - Races and Deadlocks]]"
+next_chapter: "[[05 Chapter 5 - Races and Deadlocks|Races and Deadlocks]]"
 source_folder: "[[_Sources]]"
 primary_sources:
   - "[[001 - State Types and Methods - v5 1]]"

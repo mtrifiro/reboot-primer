@@ -1,5 +1,5 @@
 ---
-title: "Chapter 7: What the Framework Leaves to You"
+title: "What the Framework Leaves to You"
 aliases:
   - "08 Chapter 8 - What the Framework Leaves to You"
 created: 2026-08-25
@@ -15,7 +15,7 @@ book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 build_findings: "[[Punch List - Ticketing App Build Findings]]"
 implementation_source: https://github.com/mtrifiro/reboot-ticketing
-previous_chapter: "[[06 Chapter 6 - Work Survives Interruption]]"
+previous_chapter: "[[06 Chapter 6 - Work Survives Interruption|Work Survives Interruption]]"
 supersedes: "[[Chapter 7 - What the Framework Leaves to You 2]]"
 source_folder: "[[_Sources]]"
 primary_sources:

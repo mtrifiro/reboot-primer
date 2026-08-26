@@ -1,5 +1,5 @@
 ---
-title: "Chapter 6: Work Survives Interruption"
+title: "Work Survives Interruption"
 aliases:
   - "07 Chapter 7 - Work Survives Interruption"
 created: 2026-08-25
@@ -16,9 +16,9 @@ book: "[[Proposed Mini-Book Outline - How Reboot Works]]"
 claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 build_findings: "[[Punch List - Ticketing App Build Findings]]"
 implementation_source: https://github.com/mtrifiro/reboot-ticketing
-previous_chapter: "[[05 Chapter 5 - Races and Deadlocks]]"
+previous_chapter: "[[05 Chapter 5 - Races and Deadlocks|Races and Deadlocks]]"
 supersedes: "[[Chapter 6 - Work Survives Interruption 2]]"
-next_chapter: "[[07 Chapter 7 - What the Framework Leaves to You]]"
+next_chapter: "[[07 Chapter 7 - What the Framework Leaves to You|What the Framework Leaves to You]]"
 source_folder: "[[_Sources]]"
 primary_sources:
   - "[[007 - Workflows 1]]"
