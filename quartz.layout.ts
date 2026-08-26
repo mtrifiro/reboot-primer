@@ -1,11 +1,26 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
-// Explorer normally sorts by the frontmatter title shown to the reader.
-// These files carry numeric filename prefixes that define the book order, so
-// sort each level by its slug segment instead.
+// Explorer normally sorts and labels files by the frontmatter title shown to
+// the reader. These files carry numeric filename prefixes that define the book
+// order, and the full "Chapter N:" labels wrap awkwardly in the sidebar. Sort
+// by slug while keeping shorter labels local to the Explorer.
 const ChapterExplorer = () =>
   Component.Explorer({
+    mapFn: (node) => {
+      const chapter = node.displayName.match(/^Chapter (\d+):\s*(.+)$/)
+      if (chapter) {
+        node.displayName = `${chapter[1]}. ${chapter[2]}`
+        return
+      }
+
+      const slug = node.slugSegment ?? ""
+      if (slug.startsWith("09-")) {
+        node.displayName = "Glossary"
+      } else if (slug.startsWith("10-")) {
+        node.displayName = "Appendix A"
+      }
+    },
     sortFn: (a, b) => {
       if (a.isFolder !== b.isFolder) {
         return a.isFolder ? -1 : 1
