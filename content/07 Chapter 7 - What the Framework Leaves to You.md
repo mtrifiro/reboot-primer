@@ -42,7 +42,7 @@ strategic: p1
 reuse: high
 next_section: "[[09 Glossary]]"
 ---
-![[high-level-description-a-warm-minimal-is_OP-D2I9AUGec70ZAKGidCA_KpOzY2HoTySJf3x_J-TQsA_cover.jpg]]
+![[07-what-the-framework-leaves-to-you.jpg]]
 
 Reboot takes responsibility for a defined set of execution properties. Its runtime persists state, serializes writers on each state instance, applies method-kind permissions, commits transactions, and replays workflow operations under explicit idempotency rules. The builder remains responsible for the business rules, state boundaries, external-service contracts, and deployment requirements that give those mechanisms their meaning.
 

@@ -40,7 +40,7 @@ reuse: high
 appendix: B
 previous_section: "[[10 Appendix A - Runtime Contract]]"
 ---
-![[high-level-description-a-warm-minimal-is_ci1CcqfbVq6a-uPQcCmnSg_rDVbgCSkQWWBT_NtqVo9FQ.jpg]]
+![[11-appendix-b-building-an-app-with-an-agent.jpg]]
 
 Building a Reboot application with a coding agent follows a defined procedure. You describe the product, review the proposed state model and rules, and let the agent handle the framework mechanics. Reboot Skills bring the framework contracts into the session when the agent needs them. The runtime enforces the execution rules declared in the application, while you decide what the application must do.
 

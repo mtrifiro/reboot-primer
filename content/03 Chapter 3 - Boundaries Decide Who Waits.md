@@ -37,7 +37,7 @@ maturity: draft
 strategic: p1
 reuse: high
 ---
-![[high-level-description-a-warm-minimal-is_NWm1MSRnUDG5cxm9LDUZJw_4FgCUHCiRC6LvdrSaAIntg.jpg]]
+![[03-boundaries-decide-who-waits.jpg]]
 
 A state-instance boundary determines which writers take turns. Reboot's runtime executes writers serially on a given instance, so two calls that change the same instance cannot overlap. Calls that change separate instances give the runtime separate units to schedule. The state model therefore decides where contention can form before the application receives real traffic.
 

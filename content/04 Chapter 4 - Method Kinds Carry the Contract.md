@@ -40,7 +40,7 @@ maturity: draft
 strategic: p1
 reuse: high
 ---
-![[high-level-description-a-warm-minimal-is_8UOgoKiDUPiggBIl_r77mg_41dY4cJ9Sy-bur_X4QAE0Q.jpg]]
+![[04-method-kinds-carry-the-contract.jpg]]
 
 Every Reboot method declares a kind. The kind tells the framework whether the method may change state, whether it receives exclusive access, whether several state instances may change together, and whether the work may continue asynchronously. Reboot passes a context specific to that kind, so the method's permissions are part of the interface the implementation receives.
 

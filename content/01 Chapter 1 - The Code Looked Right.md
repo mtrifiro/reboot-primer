@@ -40,7 +40,7 @@ strategic: p1
 reuse: high
 ---
 
-![[high-level-description-a-warm-minimal-is_yh2dGaZpX7mXfuUp_Lsrow_YIRT26GRSMmG673oIza04g_cover.jpg]]
+![[01-the-code-looked-right.jpg]]
 
 The ticketing app had one seat left.
 
