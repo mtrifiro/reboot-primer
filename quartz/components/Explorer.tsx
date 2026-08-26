@@ -8,6 +8,7 @@ import { i18n } from "../i18n"
 import { FileTrieNode } from "../util/fileTrie"
 import OverflowListFactory from "./OverflowList"
 import { concatenateResources } from "../util/resources"
+import { FullSlug, resolveRelative } from "../util/path"
 
 type OrderEntries = "sort" | "filter" | "map"
 
@@ -60,8 +61,9 @@ export default ((userOpts?: Partial<Options>) => {
   const opts: Options = { ...defaultOptions, ...userOpts }
   const { OverflowList, overflowListAfterDOMLoaded } = OverflowListFactory()
 
-  const Explorer: QuartzComponent = ({ cfg, displayClass }: QuartzComponentProps) => {
+  const Explorer: QuartzComponent = ({ cfg, fileData, displayClass }: QuartzComponentProps) => {
     const id = `explorer-${numExplorers++}`
+    const contentsSlug = "index" as FullSlug
 
     return (
       <div
@@ -120,7 +122,17 @@ export default ((userOpts?: Partial<Options>) => {
           </svg>
         </button>
         <div id={id} class="explorer-content" aria-expanded={false} role="group">
-          <OverflowList class="explorer-ul" />
+          <OverflowList class="explorer-ul">
+            <li class="explorer-contents">
+              <a
+                href={resolveRelative(fileData.slug!, contentsSlug)}
+                data-for={contentsSlug}
+                class={fileData.slug === contentsSlug ? "active" : undefined}
+              >
+                Contents
+              </a>
+            </li>
+          </OverflowList>
         </div>
         <template id="template-file">
           <li>

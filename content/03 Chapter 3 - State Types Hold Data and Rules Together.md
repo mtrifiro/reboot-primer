@@ -39,7 +39,6 @@ reuse: high
 ---
 
 ![[high-level-description-a-warm-minimal-is_QwW_VWL-Uxq_8QeASgYyNw_nt3taJWsQAyJRK3F37ctmQ.jpg]]
-# Chapter 3: state types hold data and rules together
 
 State types are the main unit of design in Reboot. They define the durable entities in your app, the data stored for those things, and the methods allowed to act on them. The same boundaries also gives the framework's runtime a unit for coordinating concurrent changes. One declaration tells you what the app remembers and where the runtime will make writers take turns.
 

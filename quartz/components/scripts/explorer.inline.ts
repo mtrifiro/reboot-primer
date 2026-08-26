@@ -218,7 +218,10 @@ async function setupExplorer(currentSlug: FullSlug) {
 
       fragment.appendChild(node)
     }
-    explorerUl.insertBefore(fragment, explorerUl.firstChild)
+    // Keep static entries, such as the homepage Contents link, above the
+    // generated file tree while preserving the overflow marker at the end.
+    const overflowEnd = explorerUl.querySelector(".overflow-end")
+    explorerUl.insertBefore(fragment, overflowEnd)
 
     // restore explorer scrollTop position if it exists
     const scrollTop = sessionStorage.getItem("explorerScrollTop")

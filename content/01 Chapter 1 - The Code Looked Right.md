@@ -41,7 +41,6 @@ reuse: high
 ---
 
 ![[high-level-description-a-warm-minimal-is_yh2dGaZpX7mXfuUp_Lsrow_YIRT26GRSMmG673oIza04g_cover.jpg]]
-# Chapter 1: the code looked right
 
 The ticketing app had one seat left.
 

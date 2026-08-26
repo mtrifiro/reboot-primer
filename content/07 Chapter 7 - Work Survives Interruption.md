@@ -41,7 +41,6 @@ strategic: p1
 reuse: high
 ---
 ![[high-level-description-a-warm-minimal-is_624IRaG3WyCjQd-mvzFNtw_1_IiMYOQTpag50nooC3Sgg.jpg]]
-# Chapter 7: work survives interruption
 
 A Reboot workflow is an asynchronous method that the framework retries until it completes or aborts with a declared error. The workflow can call readers, writers, transactions, and other workflows without holding one state-instance lock for the full operation. Reboot's runtime records completed calls within defined idempotency and memoization scopes, so a retry can reuse their results instead of treating every completed call as new work.
 

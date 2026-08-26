@@ -22,7 +22,6 @@ strategic: p1
 reuse: high
 ---
 ![[remove-settie_TWp7sJ-xUteteMlRwq64Zw_ndBZzZNUSXa1w7gXrf8U4Q_cover_4k.jpg]]
-# Foreword: Agents need a target
 
 AI agents are already useful programmers. Give an agent a clear interface, a defined input, and an expected result, and it can produce working code with remarkable speed. It can implement a function, follow an established pattern, connect an API, and fill in the ordinary business logic that makes an application useful.
 

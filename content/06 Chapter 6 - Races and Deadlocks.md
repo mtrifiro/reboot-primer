@@ -39,7 +39,6 @@ strategic: p1
 reuse: high
 ---
 ![[high-level-description-a-warm-minimal-is_9yhkKT1xUiqVi8raRY9JWQ_bplcR3QeRTegCM6mZIqadg.jpg]]
-# Chapter 6: races and deadlocks
 
 Writers and transactions solve two different coordination problems. A writer gives one method exclusive, atomic access to one state instance, which closes the gap between checking that state and changing it. A transaction combines changes across several state instances and commits or rolls them back together. Reboot's method contexts keep application code inside those boundaries.
 

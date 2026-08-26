@@ -23,7 +23,6 @@ strategic: p1
 reuse: high
 ---
 
-# Runtime contract
 
 Reboot is a framework that contains a runtime. This reference lists the execution properties the runtime supplies and the decisions the application must supply.
 

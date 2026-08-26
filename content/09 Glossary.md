@@ -20,7 +20,6 @@ strategic: p1
 reuse: high
 ---
 
-# Glossary
 
 ## Atomicity
 
