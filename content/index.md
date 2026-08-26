@@ -5,7 +5,7 @@ created: 2026-08-26
 # Reboot Primer
 ![[index-cover.jpg]]
 
-This primer explains how Reboot works. Each chapter takes one decision a backend usually spreads across application code, database settings, retry libraries, and deployment configuration, then shows where that decision lives in a Reboot application instead. Read it in order if you're new to the framework, or start with [[Appendix B]] if you want to begin building right away.
+This primer explains how Reboot works. Each chapter takes one thing your application has to get right, such as where data lives, who waits on whom, or what happens when a call fails halfway through, and shows how Reboot handles it for you. Read it in order if you're new to the framework, or start with [[Appendix B]] if you want to begin building right away.
 ## Contents
 
 - [[00 Foreword - Agents Need a Target|Agents Need a Target]]
