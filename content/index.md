@@ -2,12 +2,13 @@
 title: "Reboot Primer"
 created: 2026-08-26
 ---
+# Reboot Primer
+![[index-cover.jpg]]
 
-![Reboot Primer cover](./images/index-cover.jpg)
-
+This primer explains how Reboot works. Each chapter takes one decision a backend usually spreads across application code, database settings, retry libraries, and deployment configuration, then shows where that decision lives in a Reboot application instead. Read it in order if you're new to the framework, or start with [[Appendix B]] if you want to begin building right away.
 ## Contents
 
-- [[00 Foreword - Agents Need a Target|Foreword: Agents Need a Target]]
+- [[00 Foreword - Agents Need a Target|Agents Need a Target]]
 - [[01 Chapter 1 - The Code Looked Right|The Code Looked Right]]
 - [[02 Chapter 2 - State Types Hold Data and Rules|State Types Hold Data and Rules]]
 - [[03 Chapter 3 - Boundaries Decide Who Waits|Boundaries Decide Who Waits]]

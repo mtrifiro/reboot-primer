@@ -1,5 +1,5 @@
 ---
-title: "Foreword: Agents Need a Target"
+title: Agents Need a Target
 created: 2026-08-25
 kind: book-foreword
 status: draft

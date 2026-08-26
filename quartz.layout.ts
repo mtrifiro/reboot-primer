@@ -2,18 +2,35 @@ import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
 // Numeric filename prefixes define the book order without appearing in the
-// reader-facing titles. Sort by slug and keep concise back-matter labels local
-// to the Explorer.
+// reader-facing titles. Sort by slug so the sidebar runs in reading order, and
+// label each entry with the exact text Book/index.md uses for it, so the
+// Explorer and the landing page read as one table of contents. Frontmatter
+// titles differ from these on purpose (several carry a subtitle for the page
+// header), so the labels are set here rather than inherited.
+//
+// The label table has to live INSIDE mapFn. Quartz serializes mapFn and sortFn
+// to strings and evaluates them in the browser, so a module-level constant is
+// not in scope there and the Explorer dies on a ReferenceError. A local build
+// will not catch it; the failure only shows in the rendered sidebar.
 const ChapterExplorer = () =>
   Component.Explorer({
     mapFn: (node) => {
-      const slug = node.slugSegment ?? ""
-      if (slug.startsWith("09-")) {
-        node.displayName = "Glossary"
-      } else if (slug.startsWith("10-")) {
-        node.displayName = "Appendix A"
-      } else if (slug.startsWith("11-")) {
-        node.displayName = "Appendix B"
+      const labels: Record<string, string> = {
+        "00-": "Agents Need a Target",
+        "01-": "The Code Looked Right",
+        "02-": "State Types Hold Data and Rules",
+        "03-": "Boundaries Decide Who Waits",
+        "04-": "Method Kinds Carry the Contract",
+        "05-": "Races and Deadlocks",
+        "06-": "Work Survives Interruption",
+        "07-": "What the Framework Leaves to You",
+        "09-": "Glossary",
+        "10-": "Appendix A: One-Page Runtime Contract",
+        "11-": "Appendix B: Building an App With an Agent",
+      }
+      const label = labels[(node.slugSegment ?? "").slice(0, 3)]
+      if (label) {
+        node.displayName = label
       }
     },
     sortFn: (a, b) => {

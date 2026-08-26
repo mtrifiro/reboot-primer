@@ -1,6 +1,7 @@
 ---
 title: "Appendix B: Building an App With an Agent"
 aliases:
+  - "Appendix B"
   - "02 Chapter 2 - Building an App With an Agent"
 created: 2026-08-26
 kind: book-back-matter

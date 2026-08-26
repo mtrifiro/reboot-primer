@@ -21,18 +21,17 @@ if [[ -z "$(find "$SRC" -name '*.md' -print -quit)" ]]; then
   exit 1
 fi
 
+if [[ ! -f "$SRC/index.md" ]]; then
+  echo "error: landing page not found at '$SRC/index.md'; refusing to sync" >&2
+  exit 1
+fi
+
 # Trailing slash on "$SRC/" copies the CONTENTS of the folder, so public URLs
 # don't gain a "/Book" prefix.
 #
-# The landing page at content/index.md lives only in this repo, and --delete
-# would remove it as "not present on the sender". GNU rsync spares --exclude'd
-# files on the receiving side, but macOS ships openrsync, which does NOT: it
-# deletes them. The explicit 'protect' filter rule is honored by both, so it is
-# the portable way to keep the landing page. Keep the --exclude too; it stops a
-# stray Book/index.md in the vault from overwriting the repo's landing page.
+# The landing page lives at Book/index.md in the vault and is copied to
+# content/index.md with the rest of the publishable source.
 rsync -a --delete \
-  --filter 'protect /index.md' \
-  --exclude '/index.md' \
   --exclude '.DS_Store' \
   --exclude '*.base' \
   --exclude '.obsidian' \
@@ -40,8 +39,7 @@ rsync -a --delete \
 
 # Cheap assertion rather than a silent regression if the rsync dialect changes.
 if [[ ! -f "$DEST/index.md" ]]; then
-  echo "error: content/index.md was removed by the sync; restore it before pushing" >&2
-  echo "hint: 'git checkout content/index.md' recovers the committed landing page" >&2
+  echo "error: Book/index.md was not copied to content/index.md" >&2
   exit 1
 fi
 
