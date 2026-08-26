@@ -3,14 +3,14 @@ import * as Component from "./quartz/components"
 
 // Explorer normally sorts and labels files by the frontmatter title shown to
 // the reader. These files carry numeric filename prefixes that define the book
-// order, and the full "Chapter N:" labels wrap awkwardly in the sidebar. Sort
-// by slug while keeping shorter labels local to the Explorer.
+// order, and chapter numbers make the labels wrap awkwardly in the sidebar.
+// Sort by slug while showing only each chapter title in the Explorer.
 const ChapterExplorer = () =>
   Component.Explorer({
     mapFn: (node) => {
       const chapter = node.displayName.match(/^Chapter (\d+):\s*(.+)$/)
       if (chapter) {
-        node.displayName = `${chapter[1]}. ${chapter[2]}`
+        node.displayName = chapter[2]
         return
       }
 
