@@ -1,5 +1,7 @@
 ---
-title: "The Code Looked Right"
+title: "The Code Looks Right"
+aliases:
+  - "01 Chapter 1 - The Code Looked Right"
 created: 2026-08-26
 kind: book-chapter
 status: draft
@@ -9,12 +11,13 @@ claim_ledger: "[[Technical Claim Ledger - How Reboot Works]]"
 merged_from:
   - "[[-Introduction - The Code Looked Right]]"
   - "[[Chapter 1 - Agents Need a Target]]"
-supersedes: "[[Chapter 1 - The Code Looked Right]]"
+supersedes: "[[_Archive/01 Chapter 1 - The Code Looked Right]]"
 merge_note: Folds the Introduction into Chapter 1 and removes the three-way overlap with the Foreword. Retitled to clear the title collision with the Foreword, which is unchanged.
+revision_note: Present-tense pass over "[[01 Chapter 1 - The Code Looked Right]]". Content unchanged apart from tense and the sentence repairs the tense change required. Title moved to present tense with the prose; revert to "The Code Looked Right" if the book's title list should stay fixed.
 prev_section: "[[00 Foreword - Agents Need a Target]]"
 next_chapter: "[[02 Chapter 2 - State Types Hold Data and Rules|State Types Hold Data and Rules]]"
 revised: 2026-08-26
-revision_of: "[[Chapter 1 - The Code Looked Right]]"
+revision_of: "[[_Archive/01 Chapter 1 - The Code Looked Right]]"
 source_folder: "[[_Sources]]"
 primary_sources:
   - "[[8. 🟢 The Locally Correct Globally Wrong Angle (Plain-Language Edition) 1]]"
@@ -42,9 +45,9 @@ reuse: high
 
 ![[01-the-code-looked-right.jpg]]
 
-The ticketing app had one seat left.
+The ticketing app has one seat left.
 
-Two buyers opened the event page, saw the same available seat, and pressed **Buy** within the same moment. The backend received two requests. Each request ran code like this:
+Two buyers open the event page, see the same available seat, and press **Buy** within the same moment. The backend receives two requests. Each request runs code like this:
 
 ```python
 seat = load_seat("A-14")
@@ -59,11 +62,11 @@ save_seat(seat)
 return PurchaseConfirmed()
 ```
 
-Read in order, the code makes sense. It loads the seat, checks availability, charges the buyer, records the sale, and returns a confirmation. An agent could generate it from a short product requirement. A reviewer could approve every line. The problem appears when both requests run together.
+Read in order, the code makes sense. It loads the seat, checks availability, charges the buyer, records the sale, and returns a confirmation. An agent can generate it from a short product requirement. A reviewer can approve every line. The problem appears when both requests run together.
 
-Request A loads A-14 and sees an empty `buyer_id`. Before A saves its change, request B loads the same seat and sees the same empty field. Both requests pass the availability check. Both cards are charged. A records the first buyer. B then records the second buyer over the first. The database ends with a single owner, two people hold confirmations, and two people paid.
+Request A loads A-14 and sees an empty `buyer_id`. Before A saves its change, request B loads the same seat and sees the same empty field. Both requests pass the availability check. Both cards are charged. A records the first buyer. B then records the second buyer over the first. The database ends with a single owner, two people hold confirmations, and two cards carry a charge.
 
-No line performed an invalid operation. The read returned the current value when it ran, the condition evaluated that value correctly, and each write stored the buyer it received. The bug lived in the interval between the read and the write, where another request could change the same state.
+No line performs an invalid operation. The read returns the current value when it runs, the condition evaluates that value correctly, and each write stores the buyer it receives. The bug lives in the interval between the read and the write, where another request can change the same state.
 
 **Locally correct, globally wrong** names this outcome: code that is correct when read alone, inside a running system that violates the business rule. The rule concerns several operations across time, so line-by-line correctness cannot preserve it.
 
@@ -78,9 +81,9 @@ The visible function is only part of the ticket purchase. What it actually does 
 - Whether completed work survives a process crash
 - Whether the payment provider recognizes a repeated request
 
-Those decisions live outside the function, and some of them are defaults nobody selected for this purchase rule. The function contains no account of them, yet they determine what it does in production.
+Those decisions live outside the function, and some of them are defaults nobody selects for this purchase rule. The function contains no account of them, yet they determine what it does in production.
 
-Tests often preserve the same blind spot. A test creates an available seat, submits one purchase, and confirms that the seat now has a buyer. The test passes because it runs the sequence the code was written to handle. The broken sequence requires two requests to overlap at a particular point.
+Tests often preserve the same blind spot. A test creates an available seat, submits one purchase, and confirms that the seat now has a buyer. The test passes because it runs the sequence the code is written to handle. The broken sequence requires two requests to overlap at a particular point.
 
 A better test can reproduce the race. A careful reviewer can request a transaction. A production incident can lead to a new retry guard. Each intervention repairs one path after someone identifies the missing system-wide condition.
 
@@ -88,7 +91,7 @@ The same questions return as the purchase grows. Creating an order alongside the
 
 Agent-written code widens this trust gap. Agents make it inexpensive to produce functions, endpoints, data models, and integrations. Understanding how all of them interact under concurrency and interruption still requires a model of the whole running system, and the amount of plausible code grows faster than confidence in the combined behavior.
 
-An application in this condition is **almost right**: it compiles, it deploys, and its ordinary tests pass, and weeks later a timing condition that was absent from the prompt and the review produces an outcome the business cannot accept.
+An application in this condition is **almost right**: it compiles, it deploys, and its ordinary tests pass, and weeks later a timing condition missing from the prompt and the review produces an outcome the business cannot accept.
 
 ## Conventional backends leave the contract implicit
 
@@ -117,7 +120,7 @@ The framework asks the builder to declare two things up front:
 - **State types** describe the durable things the application keeps.
 - **Qualified methods** describe the operations allowed to act on that state.
 
-The qualification is part of the API rather than a comment on it. Applied to the ticketing app, each kind answers one of the questions the purchase function left open:
+The qualification is part of the API rather than a comment on it. Applied to the ticketing app, each kind answers one of the questions the purchase function leaves open:
 
 - A **reader** observes seat state without changing it.
 - A **writer** changes one seat, with exclusive and atomic access to that instance. The availability check and the buyer assignment run inside one writer, so one request finishes its change before the next request reads the seat. The second buyer sees a sold seat and gets the correct error.

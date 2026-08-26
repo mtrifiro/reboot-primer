@@ -9,7 +9,7 @@ This primer explains how Reboot works. Each chapter takes one decision a backend
 ## Contents
 
 - [[00 Foreword - Agents Need a Target|Agents Need a Target]]
-- [[01 Chapter 1 - The Code Looked Right|The Code Looked Right]]
+- [[01 Chapter 1 - The Code Looks Right|The Code Looks Right]]
 - [[02 Chapter 2 - State Types Hold Data and Rules|State Types Hold Data and Rules]]
 - [[03 Chapter 3 - Boundaries Decide Who Waits|Boundaries Decide Who Waits]]
 - [[04 Chapter 4 - Method Kinds Carry the Contract|Method Kinds Carry the Contract]]

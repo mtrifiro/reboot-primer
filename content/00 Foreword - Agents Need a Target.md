@@ -9,7 +9,7 @@ revision_of: "[[_Archive/Book/00 Foreword - Agents Need a Target]]"
 supersedes: "[[_Archive/Book/00 Foreword - Agents Need a Target]]"
 source_folder: "[[_Sources]]"
 primary_source: "[[25. ⭐️ The Agents Need a Target Angle 1]]"
-next_section: "[[01 Chapter 1 - The Code Looked Right|The Code Looked Right]]"
+next_section: "[[01 Chapter 1 - The Code Looks Right|The Code Looks Right]]"
 audience: Developers, technical founders, and investors with basic backend familiarity
 artifact: foreword
 topic:

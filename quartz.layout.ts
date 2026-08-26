@@ -17,7 +17,7 @@ const ChapterExplorer = () =>
     mapFn: (node) => {
       const labels: Record<string, string> = {
         "00-": "Agents Need a Target",
-        "01-": "The Code Looked Right",
+        "01-": "The Code Looks Right",
         "02-": "State Types Hold Data and Rules",
         "03-": "Boundaries Decide Who Waits",
         "04-": "Method Kinds Carry the Contract",
