@@ -172,7 +172,7 @@ If `Seat.confirm_purchase` reports that a hold lapsed, the order, converted seat
 
 The ticketing app's test suite exercises that rollback with a two-seat purchase. The first seat is available and the second is already sold, so the transaction fails on the second call to `Seat.buy`. The test confirms that the first `Seat` remains available, its entry in `Event.seat_map` also remains available, and the failed purchase leaves no order behind.
 
-The transaction applies to Reboot state. The current app stops before payment at checkout. A payment-enabled checkout could not place the card charge inside the transaction as though the card processor shared its commit; it would need a workflow and an explicit external idempotency contract, which Chapter 6 covers.
+The transaction applies to Reboot state. The current app stops before payment at checkout. A payment-enabled checkout could not place the card charge inside the transaction as though the card processor shared its commit; it would need a workflow and an explicit external idempotency contract, covered in [[06 Chapter 6 - Work Survives Interruption|Work Survives Interruption]].
 
 ## Expiry can race checkout
 
@@ -192,7 +192,7 @@ That promise lets the business rule span several state instances. An order canno
 
 Transactions still have a cost. The involved states cannot accept conflicting mutations while the transaction is in progress. A transaction that touches a popular event-wide counter can create contention around that counter. A transaction that performs unnecessary work holds its coordination boundary longer than the business rule requires.
 
-The state design from Chapter 3 therefore remains important. Transactions provide correct multi-instance coordination. They do not erase the waiting created by shared state or a wide transaction boundary.
+The earlier state-boundary design therefore remains important. Transactions provide correct multi-instance coordination. They do not erase the waiting created by shared state or a wide transaction boundary.
 
 ## What the public contract leaves open
 

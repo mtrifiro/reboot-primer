@@ -41,7 +41,7 @@ reuse: high
 
 A state-instance boundary determines which writers take turns. Reboot's runtime executes writers serially on a given instance, so two calls that change the same instance cannot overlap. Calls that change separate instances give the runtime separate units to schedule. The state model therefore decides where contention can form before the application receives real traffic.
 
-The ticketing app's state model from Chapter 2 makes the choice visible. One design stores every seat inside a single `Event` instance. Another gives each seat its own `Seat` instance. Both designs can represent the same venue and the same purchases. They produce different concurrency because they give the runtime different units of coordination.
+The ticketing app's state model makes the choice visible. One design stores every seat inside a single `Event` instance. Another gives each seat its own `Seat` instance. Both designs can represent the same venue and the same purchases. They produce different concurrency because they give the runtime different units of coordination.
 
 ## One event can become one queue
 
@@ -98,7 +98,7 @@ Dividing state into smaller instances increases the number of operations that ca
 
 Consider a `Seat` instance that stores the current buyer while a separate `SeatPrice` instance stores the price charged for that seat. A purchase rule may require recording the buyer and the accepted price together. One writer cannot directly change both instances because a writer receives exclusive access to one state instance and cannot call another writer.
 
-The application can coordinate the two changes with a transaction, which Chapter 5 will cover. The transaction is a valid tool, but the state split has turned a rule about one sale into a multi-instance operation. If buyer and accepted price always change together and have the same lifetime, storing both on the sale or seat instance may give the rule a simpler owner.
+The application can coordinate the two changes with a transaction, covered in [[05 Chapter 5 - Races and Deadlocks|Races and Deadlocks]]. The transaction is a valid tool, but the state split has turned a rule about one sale into a multi-instance operation. If buyer and accepted price always change together and have the same lifetime, storing both on the sale or seat instance may give the rule a simpler owner.
 
 The opposite case also occurs. Event metadata, assigned seats, orders, and refund approvals do not all need to live on one instance merely because they belong to one product. Combining them would make unrelated writers contend and would give one state type several different responsibilities.
 

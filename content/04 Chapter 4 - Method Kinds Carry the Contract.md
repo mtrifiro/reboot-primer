@@ -102,7 +102,7 @@ The implementation receives a `WriterContext`. That context may call readers and
 
 This restriction gives the word `writer` a precise scope. The method may change the state instance on which it is running. If `hold` runs on `Seat.ref("event-204:A-14")`, its atomic boundary covers that seat. The method kind does not make every operation called from `hold` part of the same update because `WriterContext` never supplies the ability to call another writer.
 
-The seat also declares `release_hold` and `confirm_purchase` as writers. Each method guards one transition on the same instance: release only the named holder's unsold seat, and confirm only a seat still held by the buyer. While one of those writers runs, another writer cannot change A-14. Chapter 5 will use that contract to examine buyer races and expiry racing checkout.
+The seat also declares `release_hold` and `confirm_purchase` as writers. Each method guards one transition on the same instance: release only the named holder's unsold seat, and confirm only a seat still held by the buyer. While one of those writers runs, another writer cannot change A-14. [[05 Chapter 5 - Races and Deadlocks|Races and Deadlocks]] applies that contract to buyer races and expiry racing checkout.
 
 ## Transactions change several instances together
 
@@ -148,7 +148,7 @@ The ticketing app can use a workflow for a refund that waits for approval, calls
 
 That execution model gives a workflow a different job from a transaction. The transaction protects a bounded set of state changes that must commit together. The workflow coordinates work that takes time, crosses the framework boundary, or makes partial progress that should survive a retry.
 
-A `WorkflowContext` carries the workflow's idempotency and memoization scopes. Calls to Reboot writers, transactions, and workflows are idempotent within the documented scope by default, while reader calls are memoized. The exact scope can change inside a control loop or an `until` block, and code can explicitly request different behavior. Chapter 6 will cover those rules beside the external side effects that make them necessary.
+A `WorkflowContext` carries the workflow's idempotency and memoization scopes. Calls to Reboot writers, transactions, and workflows are idempotent within the documented scope by default, while reader calls are memoized. The exact scope can change inside a control loop or an `until` block, and code can explicitly request different behavior. [[06 Chapter 6 - Work Survives Interruption|Work Survives Interruption]] covers those rules beside the external side effects that make them necessary.
 
 ## UI methods declare chat interfaces
 
