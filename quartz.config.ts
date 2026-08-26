@@ -8,16 +8,24 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Quartz 4",
+    pageTitle: "Reboot Primer",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
-    analytics: {
-      provider: "plausible",
-    },
+    analytics: null,
     locale: "en-US",
-    baseUrl: "quartz.jzhao.xyz",
-    ignorePatterns: ["private", "templates", ".obsidian"],
+    baseUrl: "mtrifiro.github.io/reboot-primer",
+    ignorePatterns: [
+      "private",
+      "templates",
+      ".obsidian",
+      "**/.DS_Store",
+      // Obsidian Bases views don't render in Quartz.
+      "**/*.base",
+      // Second gate: _-prefixed folders inside Book/ stay unpublished even
+      // though sync-vault.sh copies them.
+      "_*/**",
+    ],
     defaultDateType: "modified",
     theme: {
       fontOrigin: "googleFonts",
@@ -71,7 +79,11 @@ const config: QuartzConfig = {
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
-      Plugin.Latex({ renderEngine: "katex" }),
+      // Latex intentionally disabled. This book contains no equations but does
+      // contain dollar amounts (e.g. "$0.00" in Chapter 7), which KaTeX would
+      // try to read as inline math. Do not restore it without re-checking:
+      //   grep -rE '\$[0-9]' content --include='*.md'
+      // Plugin.Latex({ renderEngine: "katex" }),
     ],
     filters: [Plugin.RemoveDrafts()],
     emitters: [

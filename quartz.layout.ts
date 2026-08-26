@@ -6,10 +6,14 @@ export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
   afterBody: [],
+  // Absolute URLs on purpose: this site is served from a project subpath
+  // (mtrifiro.github.io/reboot-primer), where root-relative links like
+  // "/Foo" would resolve against the domain root and 404.
   footer: Component.Footer({
     links: {
-      GitHub: "https://github.com/jackyzha0/quartz",
-      "Discord Community": "https://discord.gg/cRFFHYye7t",
+      Reboot: "https://reboot.dev",
+      Source: "https://github.com/mtrifiro/reboot-primer",
+      "Built with Quartz": "https://quartz.jzhao.xyz",
     },
   }),
 }
